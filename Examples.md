@@ -1,4 +1,3 @@
-## Examples 
 ### Installing OpenBLAS and OpenMP on Ubuntu 18.04
 
 ```bash
@@ -22,5 +21,3 @@ g++ -I../include/ -std=c++17 -Ofast interface3.cpp -o interface2 && ./interface3
 ```
 
 You can also have a look at the [test](https://github.com/bassoy/ttv/tree/master/test) directory which contains unit tests for almost every function in this repository.
-
-## Tests
