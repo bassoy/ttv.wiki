@@ -13,7 +13,7 @@ All function implementations of this library are based on the Loops-Over-GEMM (L
 # Interfaces
 The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
-### Signature (1)
+### Interface (1)
 The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
 ```cpp
@@ -24,7 +24,7 @@ tensor<value_t> operator*(
 ```
 The `operator*(...)` calls the C-like low-level function with the parameters `tlib::execution::blas`, `tlib::slicing::large` and `tlib::loop_fusion::all`.
 
-### Signature (2)
+### Interface (2)
 The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
 ```cpp
@@ -46,7 +46,7 @@ tensor<value_t> tensor_times_vector(
 This function calls calls low-level function template that is described below.
 
 
-### Signature (3)
+### Interface (3)
 The C-like low-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
 ```cpp
