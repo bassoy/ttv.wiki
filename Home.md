@@ -5,20 +5,24 @@ It provides free C++ template functions for parallel computing the **mode-`q` te
 
 The number of dimensions (order) `p` and the dimensions `n[r]` as well as a non-hierarchical storage format `pi` of the tensors `a` and `c` can be chosen at runtime. The library is an extension of the [boost/ublas](https://github.com/boostorg/ublas) tensor library containing the sequential version. 
 Please note that in future, this library might be part of boost/ublas.
-Implementation details and runtime behevior of the tensor-vector multiplication functions are described in the [research paper article](https://link.springer.com/chapter/10.1007/978-3-030-22734-0_3).
+
+All function implementations of this library are based on the Loops-Over-GEMM (LOG) approach and utilize high-performance `GEMV` or `DOT` routines of high-performance `BLAS` such as OpenBLAS or Intel MKL without transposing the tensor. No auxiliary memory is needed. Implementation details and runtime behevior of the tensor-vector multiplication functions are described in the [research paper article](https://link.springer.com/chapter/10.1007/978-3-030-22734-0_3).
+
 
 
 # Interfaces
 The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
 ### Signature (1)
+The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
+
 ```cpp
 template<class value_t>  // arithmetic element type
 tensor<value_t> operator*(
   tlib::tensor_view<value_t> const& A, // reference to a tensor of order p and the contraction mode 1<=q<=p
   tlib::tensor     <value_t> const& B) // tensor of order 1
 ```
-This function calls a lower-level function with the parameters `tlib::execution::blas`, `tlib::slicing::large` and `tlib::loop_fusion::all`. In order to experiment with the tuning parameters please use the lower-level functions.
+The `operator*(...)` calls the C-like low-level function with the parameters `tlib::execution::blas`, `tlib::slicing::large` and `tlib::loop_fusion::all`.
 
 ### Signature (2)
 The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
@@ -43,7 +47,7 @@ This function calls calls low-level function template that is described below.
 
 
 ### Signature (3)
-The high-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
+The C-like low-level template function of the high-performance tensor-times-vector functions in [ttv.h](https://github.com/bassoy/ttv/blob/master/include/tlib/ttv.h) has the following signature:
 
 ```cpp
 template<
@@ -87,7 +91,7 @@ class tensor
   // ...
 };
 ```
-where the stride tuples of the `tensor` are automatically computed and checked. You can use the low-level interface if you want to use your own data structure.
+where the stride tuples of the `tensor` are automatically computed and verified. You can use the low-level interface if you want to use your own data structure.
 
 
 The class template **tensor_view** in [tensor.h](https://github.com/bassoy/ttv/blob/master/include/tlib/detail/tensor.h) only encapsulates the **tensor** class template and stores the **contraction mode**. It can only be used with the overloaded operator `tensor operator*(tensor_view,tensor)`. The instantiation of a `tensor_view` is done only with the following member of `tensor`: 
